@@ -69,6 +69,16 @@
       },
       "0xf48de4a0c2939e62891f3c6aca68982975477e45": {
         "balance": "1000000000000000000000000000"
+      },
+      "0xAB599160C5147c22BB753ae2C5747c2eaB2202EC": {
+        "privateKey": "c6aaa9679237ca36341c770e9df3318fd0b19c2539a4e97143f272e38ee5f49b",
+        "comment": "private key and this comment are ignored. In a real chain, the private key should NOT be stored",
+        "balance": "1000000000000000000000000000000"
+      },
+      "0x990a46cf549bCA30895005039cb69970658c1F02": {
+        "privateKey": "554fa57a09292dcef4f63a327b2adff59183d8b970d474bde5eda42774a70bf7",
+        "comment": "private key and this comment are ignored. In a real chain, the private key should NOT be stored",
+        "balance": "1000000000000000000000000000000"
       }
     },
     "number": "0x0",
