@@ -19,7 +19,7 @@ cp /config/keys/nodekey /data/geth/nodekey;
 if [ "istanbul" == "$GOQUORUM_CONS_ALGO" ];
 then
     echo "Using istanbul for consensus algorithm..."
-    export CONSENSUS_ARGS="--istanbul.blockperiod 5 --mine --miner.threads 1 --miner.gasprice 0 --emitcheckpoints"
+    export CONSENSUS_ARGS="--istanbul.blockperiod 1 --mine --miner.threads 1 --miner.gasprice 0 --emitcheckpoints"
     export QUORUM_API="istanbul"
 elif [ "qbft" == "$GOQUORUM_CONS_ALGO" ];
 then
@@ -29,7 +29,7 @@ then
 elif [ "raft" == "$GOQUORUM_CONS_ALGO" ];
 then
     echo "Using raft for consensus algorithm..."
-    export CONSENSUS_ARGS="--raft --raftblocktime 300 --raftport 53000"
+    export CONSENSUS_ARGS="--raft --raftblocktime 1000 --raftport 53000"
     export QUORUM_API="raft"
 fi
 

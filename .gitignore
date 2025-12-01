@@ -10,3 +10,7 @@ logs/
 /volumes/
 .DS_Store
 quorum-test-network/*
+abc/*
+defg/*
+hij/*
+klm/*
