@@ -45,9 +45,9 @@ x-blockscout-ref:
     - COIN=ETH
     - ETHEREUM_JSONRPC_VARIANT=geth
     - ETHEREUM_JSONRPC_TRANSPORT=http
-    - ETHEREUM_JSONRPC_HTTP_URL=http://rpcnode:8545
-    - ETHEREUM_JSONRPC_TRACE_URL=http://rpcnode:8545
-    - ETHEREUM_JSONRPC_WS_URL=ws://rpcnode:8546
+    - ETHEREUM_JSONRPC_HTTP_URL=http://validator1:8545
+    - ETHEREUM_JSONRPC_TRACE_URL=http://validator1:8545
+    - ETHEREUM_JSONRPC_WS_URL=ws://validator1:8546
   entrypoint:
     - /bin/sh
     - -c
@@ -89,7 +89,7 @@ x-chainlensapi-ref:
   image: web3labs/epirus-free-api:latest
   container_name: chainlensapi
   environment:
-    - NODE_ENDPOINT=http://rpcnode:8545
+    - NODE_ENDPOINT=http://validator1:8545
     - MONGO_CLIENT_URI=mongodb://chainlensmongodb:27017
     - REINDEX_ENDPOINT=http://chainlensingestion/reindex/
     - MONGO_DB_NAME=epirus
@@ -121,7 +121,7 @@ x-chainlensingestion-ref:
   image: web3labs/epirus-free-ingestion:latest
   container_name: chainlensingestion
   environment:
-    - NODE_ENDPOINT=http://rpcnode:8545
+    - NODE_ENDPOINT=http://validator1:8545
     - MONGO_CLIENT_URI=mongodb://chainlensmongodb:27017
     - MONGO_DB_NAME=epirus
   depends_on:
@@ -150,8 +150,10 @@ services:
 
   validator1:
     << : *quorum-def
+    container_name: validator1
     ports:
-      - 21001:8545/tcp
+      - 8545:8545/tcp
+      - 8546:8546/tcp
       - 30303
       - 9545
     environment:
@@ -165,76 +167,6 @@ services:
       quorum-dev-quickstart:
         ipv4_address: 172.16.239.11
 
-  validator2:
-    << : *quorum-def
-    ports:
-      - 21002:8545/tcp
-      - 30303
-      - 9545
-    environment:
-      - GOQUORUM_CONS_ALGO=${GOQUORUM_CONS_ALGO}
-      - GOQUORUM_GENESIS_MODE=standard
-    volumes:
-      - ./config/nodes/validator2:/config/keys
-      - ./logs/quorum:/var/log/quorum/
-      - ./config/permissions:/permissions
-    networks:
-      quorum-dev-quickstart:
-        ipv4_address: 172.16.239.12
-
-  validator3:
-    << : *quorum-def
-    ports:
-      - 21003:8545/tcp
-      - 30303
-      - 9545
-    environment:
-      - GOQUORUM_CONS_ALGO=${GOQUORUM_CONS_ALGO}
-      - GOQUORUM_GENESIS_MODE=standard
-    volumes:
-      - ./config/nodes/validator3:/config/keys
-      - ./logs/quorum:/var/log/quorum/
-      - ./config/permissions:/permissions
-    networks:
-      quorum-dev-quickstart:
-        ipv4_address: 172.16.239.13
-
-  validator4:
-    << : *quorum-def
-    ports:
-      - 21004:8545/tcp
-      - 30303
-      - 9545
-    environment:
-      - GOQUORUM_CONS_ALGO=${GOQUORUM_CONS_ALGO}
-      - GOQUORUM_GENESIS_MODE=standard
-    volumes:
-      - ./config/nodes/validator4:/config/keys
-      - ./logs/quorum:/var/log/quorum/
-      - ./config/permissions:/permissions
-    networks:
-      quorum-dev-quickstart:
-        ipv4_address: 172.16.239.14
-
-  rpcnode:
-    << : *quorum-def
-    container_name: rpcnode
-    ports:
-      - 8545:8545/tcp
-      - 8546:8546/tcp
-      - 30303
-      - 9545
-    environment:
-      - GOQUORUM_CONS_ALGO=${GOQUORUM_CONS_ALGO}
-      - GOQUORUM_GENESIS_MODE=standard
-    volumes:
-      - ./config/nodes/rpcnode:/config/keys
-      - ./logs/quorum:/var/log/quorum/
-      - ./config/permissions:/permissions
-    networks:
-      quorum-dev-quickstart:
-        ipv4_address: 172.16.239.15
-
 
 
 
@@ -244,7 +176,7 @@ services:
       - ./quorum-explorer/config.json:/app/config.json
       - ./quorum-explorer/env:/app/.env.production
     depends_on:
-      - rpcnode
+      - validator1
     ports:
       - 25000:25000/tcp
     networks:
@@ -283,7 +215,7 @@ services:
   chainlensingestion:
     <<: *chainlensingestion-def
     depends_on:
-      - rpcnode
+      - validator1
     networks:
       quorum-dev-quickstart:
         ipv4_address: 172.16.239.55
