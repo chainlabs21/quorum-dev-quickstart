@@ -6,7 +6,8 @@ async function deployContract() {
   const provider = new ethers.JsonRpcProvider("http://localhost:8545");
   
   // Validator1 private key
-  const privateKey = "0xe6181caaffff94a09d7e332fc8da9884d99902c7874eb74354bdcadf411929f1";
+//  const privateKey = "0xe6181caaffff94a09d7e332fc8da9884d99902c7874eb74354bdcadf411929f1";
+  const privateKey = "0xc6aaa9679237ca36341c770e9df3318fd0b19c2539a4e97143f272e38ee5f49b";
   const wallet = new ethers.Wallet(privateKey, provider);
   
   console.log("Deploying from address:", wallet.address);
@@ -31,23 +32,26 @@ async function deployContract() {
   
   // Estimate gas for contract deployment
   console.log("\nEstimating gas...");
-  try {
-    const estimatedGas = await provider.estimateGas({
-      from: wallet.address,
-      data: bytecode
-    });
-    console.log("Estimated gas:", estimatedGas.toString());
-  } catch (e) {
-    console.log("Gas estimation error:", e.message);
-    console.log("Using default gas limit of 5000000");
-  }
+  // try {
+  //   const estimatedGas = await provider.estimateGas({
+  //     from: wallet.address,
+  //     data: bytecode
+  //   });
+  //   console.log("Estimated gas:", estimatedGas.toString());
+  // } catch (e) {
+  //   console.log("Gas estimation error:", e.message);
+  //   console.log("Using default gas limit of 5000000");
+  // }
   
   // Create the deployment transaction
   const tx = {
     nonce: nonce,
-    gasLimit: 5000000,
-    gasPrice: 0,
-    data: bytecode,
+//    gasLimit: 5000000,
+    gasPrice: '0',
+      "gas": "0x2fefd8",        // 충분히 큰 값
+      "gasLimit": "0x2fefd8",        // 충분히 큰 값
+//    data: '0x'+bytecode,
+    data: ''+bytecode,
     chainId: Number(network.chainId)
   };
   
